@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input and Output Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="frame">
+      <div class="card-top">
+        <div>
+          <h1>Input and Output</h1>
+          <p class="subtitle">
+            Enter your request and view the generated prompt or SQL output.
+          </p>
+        </div>
+        <button
+          class="badge"
+          type="button"
+          onclick="window.location.href = '/reference'"
+        >
+          Input Reference
+        </button>
+      </div>
+
+      <form method="post">
+        <div class="field">
+          <label for="input">Input</label>
+          <textarea
+            id="input"
+            name="request"
+            placeholder="Give me all user inputs"
+          >{{ request_text }}</textarea>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="mode">Mode</label>
+            <select id="mode" name="mode">
+              <option value="generate_sql" {% if mode == 'generate_sql' %}selected{% endif %}>
+                Generate SQL with OpenAI
+              </option>
+              <option value="prompt_only" {% if mode == 'prompt_only' %}selected{% endif %}>
+                Generate Prompt Only
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="draft">Prompt draft</label>
+            <select id="draft" name="draft">
+              {% for key, option in draft_options.items() %}
+              <option value="{{ key }}" {% if selected_draft == key %}selected{% endif %}>
+                {{ option.label }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="model">Model</label>
+            <input id="model" name="model" type="text" value="{{ model }}" />
+          </div>
+
+          <div class="field">
+            <label for="temperature">Temperature</label>
+            <input
+              id="temperature"
+              name="temperature"
+              type="text"
+              value="{{ temperature }}"
+            />
+          </div>
+        </div>
+
+        <button class="run-btn" type="submit">Run</button>
+      </form>
+
+      <section class="settings">
+        <h2>Settings</h2>
+        <p><strong>{{ draft_details.label }}</strong></p>
+        <p>{{ draft_details.summary }}</p>
+        <p>
+          Use a low temperature like 0.0 to 0.2 for stable SQL. Higher values
+          can drift and invent columns.
+        </p>
+      </section>
+
+      {% if error_message %}
+      <section class="status status-error">
+        <h2>Error</h2>
+        <p>{{ error_message }}</p>
+      </section>
+      {% endif %}
+
+      <section class="output">
+        <h2>{{ output_title or 'Output' }}</h2>
+        <pre class="code-box">{{ output_text or 'Run a request to see the generated output.' }}</pre>
+      </section>
+
+      {% if generated_user_prompt %}
+      <section class="output">
+        <h2>User Prompt</h2>
+        <pre class="code-box">{{ generated_user_prompt }}</pre>
+      </section>
+      {% endif %}
+
+      {% if generated_playground_prompt %}
+      <section class="output">
+        <h2>Playground Prompt</h2>
+        <pre class="code-box">{{ generated_playground_prompt }}</pre>
+      </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

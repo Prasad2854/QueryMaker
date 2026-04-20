@@ -1,0 +1,141 @@
+/* Styles for reference.html */
+
+:root {
+  --bg: #f3eee4;
+  --card: rgba(248, 243, 233, 0.92);
+  --border: #d7c7ad;
+  --text: #2d2a24;
+  --muted: #7b7467;
+  --primary: #1f7b73;
+  --primary-dark: #175f59;
+  --surface: #eef2ea;
+  --surface-border: #d2dbce;
+  --code-bg: #232d3f;
+  --shadow: 0 14px 30px rgba(124, 97, 48, 0.12);
+  --radius: 18px;
+  --font-ui: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background:
+    radial-gradient(
+      circle at 12% 14%,
+      rgba(184, 208, 195, 0.45),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 88% 84%,
+      rgba(240, 190, 143, 0.32),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 70% 22%,
+      rgba(216, 226, 190, 0.25),
+      transparent 18%
+    ),
+    linear-gradient(180deg, #f6f1e8 0%, #efe6d8 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px 20px;
+}
+
+.shell {
+  width: min(100%, 800px);
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--primary-dark);
+}
+
+h1 {
+  font-family: var(--font-display);
+  margin: 18px 0 8px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  margin: 0 0 30px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.example {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.input-box {
+  background: var(--code-bg);
+  color: #f8fbff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  white-space: pre-wrap;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+  }
+
+  .shell {
+    width: 100%;
+    padding: 16px;
+  }
+}
